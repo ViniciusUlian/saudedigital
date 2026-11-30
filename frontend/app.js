@@ -78,9 +78,10 @@ async function carregarConsultas() {
       dateStyle: 'short', timeStyle: 'short'
     });
 
-    const acoes = c.status_consulta === 'Agendada'
+const acoes = c.status_consulta === 'Agendada'
       ? `
-        <button onclick="cancelarConsulta(${c.id_consulta})" class="text-amber-700 hover:underline text-xs font-medium mr-3">Cancelar</button>
+        <button onclick="realizarConsulta(${c.id_consulta})" class="bg-emerald-600 text-white px-2.5 py-1 rounded-md text-xs font-medium hover:bg-emerald-700 mr-2">Realizada</button>
+        <button onclick="cancelarConsulta(${c.id_consulta})" class="text-amber-700 hover:underline text-xs font-medium mr-2">Cancelar</button>
         <button onclick="excluirConsulta(${c.id_consulta})" class="text-rose-600 hover:underline text-xs font-medium">Excluir</button>
       `
       : `<button onclick="excluirConsulta(${c.id_consulta})" class="text-rose-600 hover:underline text-xs font-medium">Excluir</button>`;
@@ -157,6 +158,12 @@ document.getElementById('form-consulta').addEventListener('submit', async (e) =>
 async function cancelarConsulta(id) {
   if (!confirm('Deseja marcar esta consulta como cancelada?')) return;
   await requisicaoAPI(`/consultas/${id}/cancelar`, { method: 'PATCH' });
+  carregarConsultas();
+}
+
+async function realizarConsulta(id) {
+  if (!confirm('Deseja marcar esta consulta como realizada?')) return;
+  await requisicaoAPI(`/consultas/${id}/realizar`, { method: 'PATCH' });
   carregarConsultas();
 }
 

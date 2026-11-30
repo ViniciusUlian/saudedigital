@@ -68,6 +68,15 @@ router.patch('/:id/cancelar', async (req, res) => {
   }
 });
 
+router.patch('/:id/realizar', async (req, res) => {
+  try {
+    await db.query("UPDATE consulta SET status_consulta = 'Realizada' WHERE id_consulta = ?", [req.params.id]);
+    res.json({ mensagem: 'Consulta marcada como realizada.' });
+  } catch (error) {
+    res.status(500).json({ erro: 'Erro ao atualizar consulta', detalhes: error.message });
+  }
+});
+
 router.delete('/:id', async (req, res) => {
   try {
     await db.query('DELETE FROM consulta WHERE id_consulta = ?', [req.params.id]);
